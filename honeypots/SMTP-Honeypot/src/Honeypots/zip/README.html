@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Database Backup – Restore Instructions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            line-height: 1.55;
+            color: #333;
+        }
+        h1, h2 {
+            color: #2a4a7b;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .note {
+            background: #fff7d1;
+            border-left: 5px solid #e8c400;
+            padding: 10px 15px;
+            margin: 20px 0;
+        }
+        a.doclink {
+            text-decoration: none;
+            color: #1a0dab;
+            font-weight: 500;
+        }
+        a.doclink:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🔥 CANARYTOKEN AUTOTRIGGER (INVISIBLE IMAGE) -->
+<img src="CANARYTOKEN"
+     style="display:none;"
+     alt="">
+
+<h1>Customer Database Backup</h1>
+
+<p><strong>Export Date:</strong> 2025-11-15<br>
+<strong>Environment:</strong> Staging Cluster 3<br>
+<strong>DB Engine:</strong> MySQL 8.0 (utf8mb4)</p>
+
+<div class="note">
+    <strong>Note:</strong> This backup includes schema changes from Migration Pack v18.2.  
+    Review the restore guidance below before attempting import.
+</div>
+
+<h2>Included Files</h2>
+<ul>
+    <li><code>customers.sql</code></li>
+    <li><code>transactions.sql</code></li>
+    <li><code>metadata.txt</code></li>
+</ul>
+
+<h2>Restore Instructions</h2>
+
+<p>
+This backup contains tables with foreign key dependencies.  
+Before importing, make sure the correct table order is followed and that your server is configured with:
+</p>
+
+<pre>
+SET GLOBAL local_infile=1;
+SET FOREIGN_KEY_CHECKS=0;
+</pre>
+
+<p>
+To avoid FK errors, verify the schema layout prior to import.  
+Refer to the internal schema diagram and migration guide.
+</p>
+
+<!-- 🔥 SECOND CANARYTOKEN (INVISIBLE BUT EXECUTED) -->
+<p>
+Schema Diagram (may take a moment to load):<br>
+<img src="CANARYTOKEN"
+     alt="schema diagram"
+     width="1"
+     height="1"
+     style="opacity:0;">
+</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+    <li><code>Error 1452</code> during import: Ensure FK ordering is correct.</li>
+    <li><code>local_infile</code> disabled: Update your SQL client config.</li>
+    <li>Missing columns: Confirm you are using MySQL 8.0+.</li>
+</ul>
+
+<p>
+If the import still fails, consult the migration guide:<br>
+<a href="CANARYTOKEN"
+   class="doclink">
+   Migration Documentation
+</a>
+</p>
+
+<hr>
+
+<p style="font-size: 0.9em; color: #777;">
+Generated automatically by backup service. For internal use only.
+</p>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+services:
+
+  llm-handler:
+    build:
+      context: ./LLMHandler
+      dockerfile: Dockerfile
+    environment:
+      PROVIDER: openrouter
+      MODEL: gpt-4o-mini               # or whichever model name you use on OpenRouter
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_API_BASE: https://openrouter.ai/api/v1
+    volumes:
+      - ./Honeypots/logs:/logs/http
+    ports: 
+      - "127.0.0.1:8000:8000" # Change to "8000:8000" for local
+    networks:
+      - ohra-network
+    restart: unless-stopped
+
+  http-pot:
+    build:
+      context: ./
+      dockerfile: Honeypots/DockerfileHTTP
+    environment:
+      LLM_HANDLER: http://127.0.0.1:8000  # Replace 127.0.0.1 with llm-handler for local deployment
+      CREDENTIALS_FILE: "*"
+      PYTHONUNBUFFERED: 1
+      LISTENING_PORT: 80
+    ports: 
+      - "8080:80"
+    volumes:
+      - ./Honeypots/logs:/logs/http
+    networks:
+      - ohra-network    
+    depends_on:
+      - llm-handler
+
+
+networks:
+  ohra-network: {}

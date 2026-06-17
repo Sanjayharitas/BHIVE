@@ -1,0 +1,18 @@
+# ssh honeypot
+FROM python:3.13-slim-bookworm
+
+WORKDIR /app
+
+RUN pip3 install --no-cache-dir requests paramiko
+
+RUN addgroup --system appgroup && adduser --system appuser --ingroup appgroup --disabled-password
+
+
+USER appuser
+
+COPY Honeypots/utils.py ./
+COPY Honeypots/ssh_honeypot.py ./
+COPY Honeypots/session_logger.py ./
+COPY /LLMHandler/deception_engine ./deception_engine
+
+ENTRYPOINT ["python3", "ssh_honeypot.py"]

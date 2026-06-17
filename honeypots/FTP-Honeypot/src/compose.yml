@@ -1,0 +1,45 @@
+services:
+
+  llm-handler-2:
+    build:
+      context: ./
+      dockerfile: LLMHandler2/Dockerfile
+    environment:
+      PROVIDER: openrouter
+      MODEL: gpt-4o-mini               
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_API_BASE: https://openrouter.ai/api/v1
+    volumes:
+      - ./Honeypots/logs:/logs/ftp
+      - ./Honeypots/uploads:/logs/uploads
+    ports:
+      - "8001:8001" # Change to "127.0.0.1:8001:8001" while hosting
+    networks:
+      - ohra-network
+    restart: unless-stopped
+
+
+  ftp-pot:
+    build:
+      context: ./
+      dockerfile: Honeypots/DockerfileFTP
+    environment:
+      LLM_HANDLER: http://llm-handler-2:8001 # Replace llm-handler-2 with 127.0.0.1 while hosting
+      CREDENTIALS_FILE: "*"
+      LISTENING_INTERFACE: "0.0.0.0" 
+      PYTHONUNBUFFERED: 1
+      LISTENING_PORT: 21
+    volumes:
+      - ./Honeypots/logs:/logs/ftp
+      - ./Honeypots/uploads:/logs/uploads
+    # network_mode: "host" #For hosting
+    ports: # Local run only, comment it for hosting
+      - "127.0.0.1:8021:21"
+    user: root
+    depends_on:
+      - llm-handler-2
+    networks:           #Comment it for hosting
+      - ohra-network
+
+networks:
+  ohra-network: {}

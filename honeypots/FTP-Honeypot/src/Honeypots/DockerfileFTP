@@ -1,0 +1,21 @@
+# ftp honeypot
+FROM python:3.13-slim-bookworm
+
+WORKDIR /app
+
+RUN pip3 install --no-cache-dir requests twisted zope.interface
+
+RUN addgroup --system appgroup && adduser --system appuser --ingroup appgroup --disabled-password
+
+
+RUN mkdir -p /app/data
+RUN chown appuser /app/data
+
+USER appuser
+
+COPY Honeypots/utils.py ./
+COPY Honeypots/ftp_honeypot.py ./
+COPY Honeypots/session_logger.py ./
+COPY /LLMHandler2/deception_engine ./deception_engine
+
+ENTRYPOINT ["python3", "ftp_honeypot.py"]

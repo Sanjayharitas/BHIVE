@@ -1,0 +1,25 @@
+# http honeypot
+FROM python:3.13-slim-bookworm
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        gcc g++ \
+    && pip3 install --no-cache-dir flask requests uwsgi \
+    && apt-get autoremove --yes gcc g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN addgroup --system appgroup && adduser --system appuser --ingroup appgroup --disabled-password
+RUN mkdir -p /logs/http && chmod -R 777 /logs
+
+
+USER appuser
+
+COPY Honeypots/Utils.py ./
+COPY Honeypots/http_honeypot.py ./
+COPY Honeypots/http_honeypot.ini ./
+COPY Honeypots/session_logger.py ./
+COPY /LLMHandler/deception_engine ./deception_engine
+
+ENTRYPOINT ["uwsgi", "--ini", "http_honeypot.ini"]

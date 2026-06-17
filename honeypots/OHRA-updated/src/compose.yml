@@ -1,0 +1,148 @@
+services:
+  llmhandler:
+    build:
+      context: ./LLMHandler
+      dockerfile: Dockerfile
+    networks:
+      - ohra-network
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_API_BASE: "https://openrouter.ai/api/v1"
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  loghandler:
+    build:
+      context: ./LogHandler
+      dockerfile: Dockerfile
+    dns:
+      - 9.9.9.9
+    networks:
+      - ohra-network
+    environment:
+      LOGHANDLER_PORT: 8001
+    volumes:
+      - logs:/app/session_logs
+      - logs:/app/error_logs
+      - data:/app/downloaded_content
+    ports:
+      - "127.0.0.1:8001:8001"
+
+  http-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileHTTP
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 80
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+  ssh-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileSSH
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 22
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+  telnet-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileTelnet
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 23
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+  ftp-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileFTP
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 21     
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+  smtp-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileSMTP
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 25
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+  snmp-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileSNMP
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 161
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+  ipp-pot:
+    build:
+      context: ./Honeypots
+      dockerfile: DockerfileIPP
+    network_mode: "host"
+    user: root
+    environment:
+      LOG_HANDLER: 127.0.0.1:8001
+      LLM_HANDLER: 127.0.0.1:8000
+      CREDENTIALS_FILE: "*"
+      LISTENING_PORT: 631
+      LISTENING_INTERFACE: "0.0.0.0"
+    depends_on:
+      - llmhandler
+      - loghandler
+
+networks:
+  ohra-network:
+
+volumes:
+  logs:
+  data:

@@ -1,0 +1,45 @@
+services:
+
+  llm-handler:
+    build:
+      context: ./
+      dockerfile: LLMHandler/Dockerfile
+    environment:
+      PROVIDER: openrouter
+      MODEL: gpt-4o-mini               # or whichever model name you use on OpenRouter
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      OPENROUTER_API_BASE: https://openrouter.ai/api/v1
+      DECEPTION_LOG_DIR: /logs/telnet
+    volumes:
+      - ./Honeypots/logs:/logs/telnet
+    ports:
+      - "127.0.0.1:8000:8000" # Change to "8000:8000" for local
+    networks:
+      - ohra-network
+    restart: unless-stopped
+
+
+  telnet-pot:
+    build:
+      context: ./
+      dockerfile: Honeypots/DockerfileTelnet
+    environment:
+      LLM_HANDLER: http://127.0.0.1:8000 # Replace 127.0.0.1 with llm-handler for local deployment
+      LISTENING_INTERFACE: "0.0.0.0" 
+      CREDENTIALS_FILE: "*"
+      PYTHONUNBUFFERED: 1
+      LISTENING_PORT: 23
+    network_mode: "host" #Comment for local
+    user: root
+    # ports: # Local run only, comment it for hosting
+    #   - "127.0.0.1:8023:23"    
+    volumes:
+      - ./Honeypots/logs:/logs/telnet
+    depends_on:
+      - llm-handler
+    # networks:           #Local run only
+    #   - ohra-network
+
+
+networks:
+  ohra-network: {}
