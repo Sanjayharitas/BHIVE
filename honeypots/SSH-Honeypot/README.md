@@ -134,10 +134,3 @@ curl -s http://localhost:8000/get_response   -H "Content-Type: application/json"
   }'
 ```
 
-
-## License 📜
-
-This project is licensed under the **BSD 3-Clause License**.
-
-It also includes third-party components under BSD 3-Clause. See the `LICENSE` file for the complete combined license text.
-

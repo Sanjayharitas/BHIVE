@@ -56,3 +56,9 @@ BHIVE/
 Protocol-Specific Setup:
 Because each protocol requires different configurations and dependencies, please navigate to the specific protocol folder you wish to deploy and follow the instructions in its dedicated README.md.
 
+---
+
+## License 📜
+
+This project is licensed under the **BSD 3-Clause License**. See the `LICENSE` file for the complete license text.
+

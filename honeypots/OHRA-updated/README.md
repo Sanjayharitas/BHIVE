@@ -190,7 +190,7 @@ curl -v http://127.0.0.1:631
 
 ```
 .
-|____LICENSE
+|
 |____1-RFClassifier # thesis tests for trying to classify LLM-generated outputs
 |____2-ModelSelection # LLM model selection
 |____3-ProtocolSelection # Protocol selection
@@ -293,7 +293,3 @@ docker compose up
 # Install development dependencies
 poetry install
 ```
-
-## License
-
-This project is licensed under the BSD 3-Clause License - see the [LICENSE](LICENSE) file for details.

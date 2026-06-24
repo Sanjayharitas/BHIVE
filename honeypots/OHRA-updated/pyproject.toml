@@ -2,8 +2,6 @@
 name = "ohra"
 version = "0.1.0"
 description = ""
-authors = ["artur"]
-license = "BSD-3"
 readme = "README.md"
 
 [tool.poetry.dependencies]

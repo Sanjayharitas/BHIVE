@@ -151,11 +151,4 @@ curl -s http://localhost:8001/get_response   -H "Content-Type: application/json"
 ftp 127.0.0.1 8021
 ```
 
----
-
-## License 📜
-
-This project is licensed under the **BSD 3-Clause License**.
-
-It also includes third-party components under BSD 3-Clause. See the `LICENSE` file for the complete combined license text.
 
